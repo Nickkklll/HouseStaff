@@ -42,7 +42,7 @@ export default function Favorites() {
       {isLoading ? (
         <LoadingPlaceholder variant="cards" count={3} />
       ) : favoritesList.length ? favoritesList.map((el)=>(
-        <Item  key={el.id} item={el} onAdd={onAddToOrder} reloadList={()=>delInFavState(el.id)} isFav={favoritesList.some(element=>element.id===el.id)}/>
+        <Item  key={el.id} item={el} onAdd={onAddToOrder} reloadList={()=>delInFavState(el.id)} isFav={favoritesList.some(element=>element.id===el.id)} section={'favorites'}/>
       )) : <p className="loading-empty-state">Избранное пока пусто</p>}
     </div>
     </>

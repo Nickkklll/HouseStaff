@@ -16,6 +16,13 @@ export default function OrderBlock({order,clickable, setSelectOrder, setIsFullIt
       <td><p>
         {order.id}
       </p></td>
+      <td>
+        {new Date(order.createdAt).toLocaleString("uk-UA", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })}
+      </td>
       <td><div className=" order-pictures">
             {order.items.map(el=>(
               <div  key={el.productId} className="picture-block">
@@ -25,13 +32,6 @@ export default function OrderBlock({order,clickable, setSelectOrder, setIsFullIt
               
             ))}
           </div></td>
-      <td>
-        {new Date(order.createdAt).toLocaleString("uk-UA", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-        })}
-      </td>
       <td>
         <span
           className={`status-item ${getOrderStatusClass(order.status)}`}

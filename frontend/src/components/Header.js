@@ -6,6 +6,8 @@ import { useContext } from 'react';
 import { AppContext } from '../context';
 import { IoExit } from "react-icons/io5";
 import LoadingPlaceholder from './LoadingPlaceholder';
+import { RiMenuFold2Line } from "react-icons/ri";
+import { RiMenuFoldLine } from "react-icons/ri";
 
 const showOrders=(props)=>{
   let summa=0
@@ -29,7 +31,7 @@ const showNothing=()=>{
  </div>)
 }
 
-export default function Header({ orders = [], onDelete, onChangeCount, createOrder }) {
+export default function Header({ orders = [], onDelete, onChangeCount, createOrder,locationArea ,setIsOpenBurger}) {
   const navigate = useNavigate();
   const { user, logout, cartLoading } = useContext(AppContext);
   // Видимость выпадающей корзины в шапке.
@@ -45,7 +47,8 @@ export default function Header({ orders = [], onDelete, onChangeCount, createOrd
   return (
     <>
       <div className='head'>
-       <span ><Link to='/' className="logo">House Staff</Link></span>
+      {locationArea=='cabinet'&&(<RiMenuFold2Line className='burger-icon' onClick={()=>setIsOpenBurger(true)}/>)}
+       <span ><Link to='/' className={`logo ${locationArea=='cabinet'&&'cabinet-logo'}`}>House Staff</Link></span>
        <ul className="nav">
         <li>Про нас </li>
         <li>Контакты</li>

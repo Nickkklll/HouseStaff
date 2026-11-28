@@ -1,9 +1,14 @@
+@use '../global/vars' as *;
 .order-item {
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
   margin-bottom: 20px;
+
+  @include media('lg'){
+    gap: 10px;
+  }
 
   &__image {
     width: 70px;
@@ -17,15 +22,15 @@
   }
 
   &__title {
-    font-size: 20px;
+   
     margin-bottom: 10px;
+   
   }
 
   &__price,
   &__controls,
   &__count-input {
-    color: #797979;
-    font-weight: 600;
+    @include mainSemiBoldFont-14(#797979);
   }
 
   &__controls {

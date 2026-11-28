@@ -1,3 +1,4 @@
+@use '../global/vars'as *;
 .user-card {
     display: flex;
     flex-direction: column;
@@ -7,6 +8,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    
 
     .review-form__block {
         display: flex;
@@ -44,6 +46,7 @@
         overflow-x: auto;
         box-shadow: inset 0px 4px 20px 0px #eeeeee;
         border-radius: 5px;
+      
     }
 }
 

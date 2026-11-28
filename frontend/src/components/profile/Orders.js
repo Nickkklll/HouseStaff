@@ -56,8 +56,10 @@ const loadOrders= useCallback(async()=>{
                 <thead>
                   <tr>
                     <th>Заказ №</th>
-                    <th>Товары</th>
                     <th>Дата</th>
+                    <th>Товары</th>
+                   
+                   
                     <th>Статус</th>
                     <th>Сумма</th>
                   </tr>

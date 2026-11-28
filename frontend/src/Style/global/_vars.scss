@@ -1,0 +1,122 @@
+@use 'sass:math';
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@function rem($px){
+    @return math.div($px,16)*1rem;
+}
+
+
+$darkTheme: false;
+$mainFont : 'Montserrat', sans-serif;
+
+
+@mixin mainLightFont-14($color:#000){
+    font-family: $mainFont;
+    font-weight: 300;
+    color:$color;
+    font-size: rem(14);
+}
+@mixin mainRegularFont-14($color:#000){
+    font-family: $mainFont;
+    font-weight: 400;
+    color:$color;
+    font-size: rem(14);
+}
+@mixin mainMediumFont-14($color:#000){
+    font-family: $mainFont;
+    font-weight: 500;
+    color:$color;
+    font-size: rem(14);
+}
+@mixin mainSemiBoldFont-14($color:#000){
+    font-family: $mainFont;
+    font-weight: 600;
+    color:$color;
+    font-size: rem(14);
+}
+@mixin mainLightFont-16($color:#000){
+    font-family: $mainFont;
+    font-weight: 300;
+    color:$color;
+    font-size: rem(16);
+}
+@mixin mainRegularFont-16($color:#000){
+    font-family: $mainFont;
+    font-weight: 400;
+    color:$color;
+    font-size: rem(16);
+}
+@mixin mainMediumFont-16($color:#000){
+    font-family: $mainFont;
+    font-weight: 500;
+    color:$color;
+    font-size: rem(16);
+
+    
+}
+@mixin mainSemiBoldFont-16($color:#000){
+    font-family: $mainFont;
+    font-weight: 600;
+    color:$color;
+    font-size: rem(16);
+
+    
+}
+@mixin mainMediumFont-18($color:#000){
+    font-family: $mainFont;
+    font-weight: 500;
+    color: $color;
+    font-size: rem(18);
+}
+
+@mixin mainSemiBoldFont-20($color:#000){
+    font-family: $mainFont;
+    font-weight: 600;
+    color:$color;
+    font-size: rem(20);
+
+    
+
+    
+}
+@mixin mainSemiBoldFont-24($color:#000){
+    font-family: $mainFont;
+    font-weight: 600;
+    color:$color;
+    font-size: rem(24);
+}
+@mixin mainMediumFont-40($color:#000){
+    font-family: $mainFont;
+    font-weight: 500;
+    color:$color;
+    font-size: rem(40);
+}
+@mixin mainSemiBoldFont-40($color:#000){
+    font-family: $mainFont;
+    font-weight: 600;
+    color:$color;
+    font-size: rem(40);
+}
+
+
+
+
+$breakpoints:(
+    'xxl': 1399.98px,
+    'xl': 1199.98px,
+    'lg': 991.98px,
+    'md': 767.98px,
+    'sm': 575.98px,
+    'xsm': 320.98px,
+);
+@mixin media($bp){
+    @if map-has-key($breakpoints,$bp){
+        @media(max-width:map-get($breakpoints,$bp)){
+            @content;
+        }
+    } @else {
+        @media(max-width: $bp){
+            @content;
+        }
+    }
+}

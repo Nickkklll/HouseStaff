@@ -1,7 +1,9 @@
 import React from 'react'
-import { useContext } from 'react';
+import { useContext,useState} from 'react';
 import { AppContext } from '../context';
 import {Outlet,NavLink} from 'react-router-dom';
+import { Link } from 'react-router-dom'
+
 
 import { IoHomeOutline,IoLocationOutline,  IoSettingsOutline} from "react-icons/io5";
 import { AiOutlineProduct } from "react-icons/ai";
@@ -15,6 +17,7 @@ import Header from '../components/Header';
 import LoadingPlaceholder from '../components/LoadingPlaceholder';
 
 export default function Cabinet(props) {
+ const  [isOpenBurger,setIsOpenBurger]=useState(false)
 
   const {user,loading,ordersData }= useContext(AppContext);
  
@@ -65,14 +68,23 @@ export default function Cabinet(props) {
   }
 
   return (
-
+    <>
     <div className='wrapper'>
-    <Header/>
+    <Header locationArea={'cabinet'} setIsOpenBurger={setIsOpenBurger}/>
     <div>
       
       <div className="profile-columns">
-        <div className="menu-options">
+        <div className={`menu-options ${isOpenBurger?"is-open":''}` }>
           <ul className='nav-options'>
+
+            {window.innerWidth<=767&&(
+              <div className='burger-head'>
+                
+                <li><span ><Link to='/' className={`logo `}>House Staff</Link></span> <span className='burger-close' onClick={()=>setIsOpenBurger(false)}>+</span></li>
+
+              </div>
+            )}
+            
             {roleMenu}
             <NavLink to='settings' className={({isActive})=>isActive?"active":" "}><li><IoSettingsOutline />Настройки</li></NavLink>
           </ul>
@@ -82,7 +94,10 @@ export default function Cabinet(props) {
         </div>
           </div>
     </div>
-
+    
     </div>
+      
+    </>
+
   )
 }
