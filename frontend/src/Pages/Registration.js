@@ -36,7 +36,7 @@ function Registration() {
 
     if (response.ok) {
       form.reset();
-      alert('Регистрация успешна!');
+      // alert('Регистрация успешна!');
       console.log(data);
       navigate('/login')
     } else {

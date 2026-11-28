@@ -46,6 +46,7 @@ export function Items({ items, onAdd, loadCatalog, isLoading }) {
       {isFullItemModalOpen && (
                         <ShowFullItem
                         loadCatalog={loadCatalog}
+                        onAdd={onAdd}
                           item={selectItem}
                           onClose={() =>{setIsFullItemModalOpen(false);document.body.style.overflow = 'auto'}}
                           mode={mode}

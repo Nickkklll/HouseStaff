@@ -7,6 +7,7 @@ import React, { useCallback, useContext, useEffect, useState } from "react";
 import Presentation from "./components/Presentation";
 import { AppContext } from './context';
 import { apiUrl } from "./config";
+import Bottomer from "./components/Bottomer";
 
 
 
@@ -87,7 +88,9 @@ export function App() {
           {isLoadingMore ? 'Загрузка...' : 'Показать ещё'}
         </button>
       )}
+      <Bottomer orders={cartItems} onDelete={onDeleteOrder} onChangeCount={onChangeCount} createOrder={createOrder}/>
       <Footer />
+
     </div>
   );
 }

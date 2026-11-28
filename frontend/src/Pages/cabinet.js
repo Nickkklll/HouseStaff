@@ -15,6 +15,7 @@ import '../Style/profile/cabinet.scss'
 
 import Header from '../components/Header';
 import LoadingPlaceholder from '../components/LoadingPlaceholder';
+import Bottomer from '../components/Bottomer';
 
 export default function Cabinet(props) {
  const  [isOpenBurger,setIsOpenBurger]=useState(false)
@@ -96,7 +97,7 @@ export default function Cabinet(props) {
     </div>
     
     </div>
-      
+      <Bottomer locationArea={'cabinet'} setIsOpenBurger={setIsOpenBurger}/>
     </>
 
   )
