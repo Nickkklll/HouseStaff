@@ -11,10 +11,10 @@ export class Order extends Component {
 
     return (
       <div className='order-item'>
-        <img className='order-item__image' src={assetUrl(item.img)} alt={item.title} />
+        <img className='order-item__image' src={assetUrl(item.img)} alt={item.title} loading="lazy" decoding="async" />
 
         <div className='order-item__content'>
-          <h2 className='order-item__title'>{item.title}</h2>
+          <h4 className='order-item__title'>{item.title}</h4>
           <p className='order-item__price'>Цена: {item.price}$</p>
 
           <div className='order-item__controls'>

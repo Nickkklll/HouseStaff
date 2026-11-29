@@ -33,7 +33,7 @@ function Login() {
     const data = await response.json();
     if(response.ok){
       form.reset();
-      alert("Вы вошли на сайт!")
+      // alert("Вы вошли на сайт!")
       console.log(data)
       setUser(data.user);
       navigate(data.user.role === 'seller'

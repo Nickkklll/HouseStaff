@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import "../Style/components/Item.scss";
 import { assetUrl } from "../config";
 
-export function Item({item,isFav,setIsFullItemModalOpen,setSelectItem,setMode,deleteItem, onAdd, reloadList}) {
+export function Item({item,isFav,setIsFullItemModalOpen,setSelectItem,setMode,deleteItem, onAdd, reloadList, section}) {
   const location = useLocation();
   const { addToFavorites, delFromFavorites, user, loading} = useContext(AppContext);
   const [isItFav, setIsItFav] = useState(isFav);
@@ -18,14 +18,23 @@ export function Item({item,isFav,setIsFullItemModalOpen,setSelectItem,setMode,de
   }
  
   return (
-    <article className="product-card"  onClick={() =>
-          !location.pathname.toLowerCase().endsWith("/myproduct") &&
-          onShowItem()
+    <article className="product-card"   onClick={() =>{
+      if(!location.pathname.toLocaleLowerCase().endsWith('/myproduct')){
+        if(!section&&section!=='favorites'){
+          return onShowItem();
+        }
+        
+      }
+       
+    }
+        
         }>
       <img
         className="product-card__image"
         src={assetUrl(item.img)}
         alt=""
+        loading="lazy"
+        decoding="async"
         onError={(event) => {
           const fallbackUrl = assetUrl("/uploads/img/system/Image-placeholder.jpg");
           if (event.currentTarget.getAttribute("src") !== fallbackUrl) {
@@ -60,7 +69,7 @@ export function Item({item,isFav,setIsFullItemModalOpen,setSelectItem,setMode,de
             onAdd(item);
           }}
         >
-          +
+         +
         </div>
       )}
       {user?.role !== "seller" && (

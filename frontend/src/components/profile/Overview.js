@@ -63,7 +63,7 @@ export default function Overview( props) {
               <h3>Добро пожаловать, {user.name} </h3>
               <div className="user-block-columns">
                 <div className="user-block-row">
-                  <img src={avatarImage} className="avatar" alt="avatar" />
+                  <img src={avatarImage} className="avatar" alt="avatar" loading="lazy" decoding="async" />
                 </div>
                 <div className="user-block-row">
                   <h4>{user.name}</h4>
@@ -93,22 +93,22 @@ export default function Overview( props) {
                     ordersData
                       .map((order) => (
                         <tr key={order.id}>
-                          <td> {order.id}</td>
-                          <td>
+                          <td data-label='№ Заказа:'> {order.id}</td>
+                          <td data-label='Дата:'>
                             {new Date(order.createdAt).toLocaleString("uk-UA", {
                               day: "2-digit",
                               month: "2-digit",
                               year: "numeric",
                             })}
                           </td>
-                          <td>
+                          <td data-label='Статус:'>
                             <span
                               className={`status-item ${getOrderStatusClass(order.status)}`}
                             >
                               {order.status}
                             </span>
                           </td>
-                          <td>${Math.round(order.totalAmount * 10) /10}</td>
+                          <td data-label='Сумма:'>${Math.round(order.totalAmount * 10) /10}</td>
                         </tr>
                       ))
                   ) : (
