@@ -9,7 +9,7 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import { MdOutlineContactSupport } from "react-icons/md";
 import { FaHome } from 'react-icons/fa';
 import { IoIosContact } from "react-icons/io";
-import Order from './Order';
+
 import ShowFullCart from "./profile/fullcart"
 
 

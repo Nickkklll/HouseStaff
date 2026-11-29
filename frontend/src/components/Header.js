@@ -47,7 +47,7 @@ export default function Header({ orders = [], onDelete, onChangeCount, createOrd
   return (
     <>
       <div className='head'>
-      {locationArea=='cabinet'&&(<RiMenuFold2Line className='burger-icon' onClick={()=>setIsOpenBurger(true)}/>)}
+      {locationArea==='cabinet'&&(<RiMenuFold2Line className='burger-icon' onClick={()=>setIsOpenBurger(true)}/>)}
        <span ><Link to='/' className={`logo ${locationArea==='cabinet'&&'cabinet-logo'}`}>House Staff</Link></span>
        <ul className="nav">
         <li>Про нас </li>
