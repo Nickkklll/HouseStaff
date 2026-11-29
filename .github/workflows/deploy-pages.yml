@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/centralize-hosting-urls
+      - feat/responsive-layout
   workflow_dispatch:
 
 permissions:
