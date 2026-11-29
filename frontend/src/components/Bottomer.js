@@ -4,7 +4,7 @@ import { useContext } from 'react';
 import { AppContext } from '../context';
 import { FaShoppingCart } from 'react-icons/fa'
 import { IoExit } from "react-icons/io5";
-import LoadingPlaceholder from './LoadingPlaceholder';
+
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { MdOutlineContactSupport } from "react-icons/md";
 import { FaHome } from 'react-icons/fa';
@@ -13,32 +13,14 @@ import Order from './Order';
 import ShowFullCart from "./profile/fullcart"
 
 
-const showOrders=(props)=>{
-  let summa=0
-  props.orders.forEach(el=> summa+= Number.parseFloat(el.price * el.count ) )
-  return (<>
-    <div className="shop-cart__items">
-      {props.orders.map(el =>(
-              <Order   key={el.id} item={el} onDelete={props.onDelete}  onChangeCount={props.onChangeCount}/>
-       ))}
-    </div>
-    <div className="result-block">
-      <p className="summa">Сумма: {new Intl.NumberFormat().format(summa)}$</p>
-      <button className=' action-button buyButton' onClick={props.createOrder}>Купить</button>
-    </div>
-  </>)
-}
 
-const showNothing=()=>{
-  return (<div className='empty'>
-    <h2>Товаров нет</h2>  
- </div>)
-}
+
+
 export default function Bottomer({ orders = [], onDelete, onChangeCount,locationArea ,setIsOpenBurger}) {
       const [isFullCartModalOpen, setIsFullCartModalOpen] = useState(false);
     const navigate = useNavigate();
-    const{user, logout, cartLoading,cartItems,onDeleteOrder,createOrder}=useContext(AppContext)
-      const [cartOpen, setCartOpen] = useState(false);
+    const{user, logout,cartItems,onDeleteOrder,createOrder}=useContext(AppContext)
+      const [cartOpen, ] = useState(false);
     const location= useLocation();
      async function handleLogout() {
     await logout();

@@ -7,7 +7,7 @@ import { AppContext } from '../context';
 import { IoExit } from "react-icons/io5";
 import LoadingPlaceholder from './LoadingPlaceholder';
 import { RiMenuFold2Line } from "react-icons/ri";
-import { RiMenuFoldLine } from "react-icons/ri";
+
 
 const showOrders=(props)=>{
   let summa=0
@@ -48,7 +48,7 @@ export default function Header({ orders = [], onDelete, onChangeCount, createOrd
     <>
       <div className='head'>
       {locationArea=='cabinet'&&(<RiMenuFold2Line className='burger-icon' onClick={()=>setIsOpenBurger(true)}/>)}
-       <span ><Link to='/' className={`logo ${locationArea=='cabinet'&&'cabinet-logo'}`}>House Staff</Link></span>
+       <span ><Link to='/' className={`logo ${locationArea==='cabinet'&&'cabinet-logo'}`}>House Staff</Link></span>
        <ul className="nav">
         <li>Про нас </li>
         <li>Контакты</li>
