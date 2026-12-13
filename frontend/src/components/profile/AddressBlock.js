@@ -8,7 +8,7 @@ export default function AddressBlock(props) {
 
 
   return (
-    <div className=' cabinet-block'>
+    <div className=' surface-card'>
             <div className="address-body">
             <h3>Адресс №{addressIndex}</h3> 
             {Object.entries(address)

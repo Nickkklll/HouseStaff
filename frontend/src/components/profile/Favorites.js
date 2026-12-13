@@ -38,7 +38,7 @@ export default function Favorites() {
   return (
     <>
       <h2> Мои избраные</h2>
-    <div className="cabinet-block favorites-block product-grid">
+    <div className="surface-card favorites-block product-grid">
       {isLoading ? (
         <LoadingPlaceholder variant="cards" count={3} />
       ) : favoritesList.length ? favoritesList.map((el)=>(

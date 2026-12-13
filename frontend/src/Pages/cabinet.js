@@ -1,11 +1,12 @@
 import React from 'react'
 import { useContext,useState} from 'react';
 import { AppContext } from '../context';
-import {Outlet,NavLink} from 'react-router-dom';
+import {Outlet,NavLink,useNavigate} from 'react-router-dom';
 import { Link } from 'react-router-dom'
 
 
 import { IoHomeOutline,IoLocationOutline,  IoSettingsOutline} from "react-icons/io5";
+import { IoExit } from "react-icons/io5";
 import { AiOutlineProduct } from "react-icons/ai";
 import { LuClipboardList,LuChartColumnBig  } from "react-icons/lu";
 import { CiHeart } from "react-icons/ci";
@@ -20,7 +21,14 @@ import Bottomer from '../components/Bottomer';
 export default function Cabinet(props) {
  const  [isOpenBurger,setIsOpenBurger]=useState(false)
 
-  const {user,loading,ordersData }= useContext(AppContext);
+  const navigate = useNavigate();
+  const {user,loading,ordersData,logout }= useContext(AppContext);
+
+  async function handleLogout() {
+    await logout();
+    setIsOpenBurger(false);
+    navigate('/login');
+  }
  
 
   if(loading){
@@ -88,6 +96,11 @@ export default function Cabinet(props) {
             
             {roleMenu}
             <NavLink to='settings' className={({isActive})=>isActive?"active":" "}><li><IoSettingsOutline />Настройки</li></NavLink>
+            {window.innerWidth<=767&&(
+              <li className='burger-logout'>
+                <button type='button' onClick={handleLogout}><IoExit />Выйти </button>
+              </li>
+            )}
           </ul>
         </div>
         <div className="info-desck">

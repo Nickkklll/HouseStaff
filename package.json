@@ -11,6 +11,7 @@
         "concurrently": "^10.0.6"
     },
     "dependencies": {
-        "react-chartjs-2": "^5.3.1"
+        "react-chartjs-2": "^5.3.1",
+        "resend": "^6.43.2"
     }
 }

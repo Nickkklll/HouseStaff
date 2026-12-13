@@ -14,7 +14,7 @@ test('reads and persists local users in userData JSON outside production', async
 
     const store = createUserStore({
         filePath,
-        isProduction: () => false,
+        useSupabase: () => false,
         store: {
             get() {
                 assert.fail('Local reads must not use Supabase');
@@ -36,7 +36,7 @@ test('uses Supabase users in production', async () => {
     const remoteUsers = [{ id: 'user-2', login: 'remote-user', role: 'admin' }];
     let writtenUsers;
     const store = createUserStore({
-        isProduction: () => true,
+        useSupabase: () => true,
         store: {
             get(key) {
                 assert.equal(key, 'users');

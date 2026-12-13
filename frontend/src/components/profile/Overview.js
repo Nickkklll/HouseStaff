@@ -59,7 +59,7 @@ export default function Overview( props) {
       <div className="user-info">
         <div className="info-columns">
           <div className="info-rows">
-            <div className="user-card cabinet-block">
+            <div className="user-card surface-card">
               <h3>Добро пожаловать, {user.name} </h3>
               <div className="user-block-columns">
                 <div className="user-block-row">
@@ -72,7 +72,7 @@ export default function Overview( props) {
               </div>
             </div>
           </div>
-          <div className="order-rows overview-order-rows cabinet-block">
+          <div className="order-rows overview-order-rows surface-card">
             <h3>Последние заказы</h3>
             <div className="orders-desck">
               <table>
@@ -122,7 +122,7 @@ export default function Overview( props) {
               </table>
             </div>
           </div>
-          <div className="cart-rows cabinet-block">
+          <div className="cart-rows surface-card">
             <h3>Ваша корзина</h3>
             <div className="cart-list">
             <ul>

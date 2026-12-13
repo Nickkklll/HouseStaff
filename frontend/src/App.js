@@ -1,12 +1,10 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import Items from "./components/Items";
-import Categories from "./components/Categories";
 
 import React, { useCallback, useContext, useEffect, useState } from "react";
-import Presentation from "./components/Presentation";
 import { AppContext } from './context';
 import { apiUrl } from "./config";
+import { Outlet } from "react-router-dom";
 import Bottomer from "./components/Bottomer";
 
 
@@ -80,14 +78,7 @@ export function App() {
   return (
     <div className="wrapper">
       <Header orders={cartItems} onDelete={onDeleteOrder} onChangeCount={onChangeCount} createOrder={createOrder}/>
-      <Presentation/>
-      <Categories chooseCategory={chooseCategory}/>
-      <Items loadCatalog={loadCatalog} items={visibleItems} isLoading={isCatalogLoading} onAdd={onAddToOrder}/>
-      {hasMoreCatalog && (
-        <button type="button" className="action-button catalog-load-more" onClick={loadMoreCatalog} disabled={isLoadingMore}>
-          {isLoadingMore ? 'Загрузка...' : 'Показать ещё'}
-        </button>
-      )}
+       <Outlet  context={{loadCatalog, visibleItems,hasMoreCatalog, isLoadingMore, isCatalogLoading,onAddToOrder, loadMoreCatalog , chooseCategory}}/>
       <Bottomer orders={cartItems} onDelete={onDeleteOrder} onChangeCount={onChangeCount} createOrder={createOrder}/>
       <Footer />
 

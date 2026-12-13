@@ -3,7 +3,11 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { AppContext } from "../context";
 import LoadingPlaceholder from "./LoadingPlaceholder";
 
+
 const App = lazy(() => import("../App"));
+const Catalog = lazy(()=> import("./Catalog"));
+const AboutUs = lazy(()=>import('./AboutUs'));
+const Contact = lazy (()=>import('./Contact'));
 const Login = lazy(() => import("../Pages/login"));
 const Registration = lazy(() => import("../Pages/Registration"));
 const Cabinet = lazy(() => import("../Pages/cabinet"));
@@ -53,7 +57,25 @@ function RequireRole({allowRoles,children}){
 export const router = createBrowserRouter([
     {
         path:'/',
-        element:<LazyRoute><App/></LazyRoute>
+        element:<LazyRoute><App/></LazyRoute>,
+        children:[
+            {
+                index:true,
+                element:<LazyRoute><Catalog/></LazyRoute>
+            },
+            {
+                path:'catalog',
+                element:<LazyRoute><Catalog/></LazyRoute>
+            },
+            {
+                path:'aboutUs',
+                element:<LazyRoute><AboutUs/></LazyRoute>
+            },
+            {
+                path:'contact',
+                element:<LazyRoute><Contact/></LazyRoute>
+            }
+        ]
     },
     {
         path:'/login',

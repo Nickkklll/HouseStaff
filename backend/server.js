@@ -4,6 +4,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
+const { Resend } = require('resend');
 const multer = require('multer');
 const sharp = require('sharp');
 const { register, login, changePassword, publicUser } = require('./auth/authService');
@@ -49,6 +50,10 @@ const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'https://nickkklll.github
 const SUPABASE_STORAGE_BUCKET = process.env.SUPABASE_STORAGE_BUCKET || 'product-images';
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
+const RESEND_FROM = process.env.RESEND_FROM || 'onboarding@resend.dev';
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'frostkolin@gmail.com';
+const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 const ordersPath = path.join(__dirname, 'orders.json');
 const catalogPath = path.join(__dirname, 'catalog.json');
 const uploadsPath = path.join(__dirname, 'uploads');
@@ -1366,6 +1371,82 @@ app.post('/auth/logout', (req, res) => {
     res.status(204).end();
 });
 
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+app.post('/contact', async (req, res) => {
+    if (!resend) {
+        return res.status(503).json({ message: 'Отправка сообщений временно недоступна' });
+    }
+
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+        return res.status(400).json({ message: 'Передайте данные формы в JSON-объекте' });
+    }
+
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
+    const letter = typeof req.body.letter === 'string' ? req.body.letter.trim() : '';
+
+    if (!name || !email || !letter) {
+        return res.status(400).json({ message: 'Заполните все поля' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ message: 'Введите корректный email' });
+    }
+    if (name.length > 100 || email.length > 254 || letter.length > 5000) {
+        return res.status(400).json({ message: 'Некорректная длина данных формы' });
+    }
+
+    try {
+        const { error } = await resend.emails.send({
+            from: RESEND_FROM,
+            to: CONTACT_EMAIL,
+            replyTo: email,
+            subject: `Новое сообщение с сайта от ${name}`,
+            html: `
+    <!doctype html>
+    <html>
+      <head>
+        <style>
+          .email-card { max-width: 600px; margin: 0 auto; background: #fff; }
+          .email-header { padding: 24px; background: #314e42; color: #fff; }
+          .email-message { padding: 16px; background: #f3f4f6; line-height: 1.6; }
+        </style>
+      </head>
+      <body style="margin:0;padding:24px;background:#eee;font-family:Arial,sans-serif">
+        <div class="email-card">
+          <div class="email-header">
+            <h1>Новое сообщение</h1>
+          </div>
+          <div style="padding:24px">
+            <p><strong>Имя:</strong> ${escapeHtml(name)}</p>
+            <div class="email-message">
+              ${escapeHtml(letter).replace(/\\r?\\n/g, '<br>')}
+            </div>
+          </div>
+        </div>
+      </body>
+    </html>
+`
+        });
+
+        if (error) {
+            console.error('Ошибка отправки письма через Resend:', error);
+            return res.status(502).json({ message: 'Не удалось отправить сообщение' });
+        }
+        return res.status(200).json({ message: 'Сообщение отправлено' });
+    } catch (error) {
+        console.error('Ошибка отправки письма через Resend:', error);
+        return res.status(502).json({ message: 'Не удалось отправить сообщение' });
+    }
+});
+
 app.use((error, req, res, next) => {
     console.error(`Ошибка ${req.method} ${req.path}:`, error);
     if (res.headersSent) return next(error);
@@ -1376,7 +1457,9 @@ app.use((error, req, res, next) => {
 });
 
 async function startServer() {
-    const seedCatalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    const seedCatalog = fs.existsSync(catalogPath)
+        ? JSON.parse(fs.readFileSync(catalogPath, 'utf8'))
+        : [];
     await appStateStore.initialize(seedCatalog);
     app.listen(PORT, '0.0.0.0', () => {
         console.log(`Backend запущен на порту ${PORT}`);

@@ -1,6 +1,21 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { SupabaseAppStateStore } = require('../appStateStore');
+const { SupabaseAppStateStore, resolveAppStateDriver } = require('../appStateStore');
+
+test('selects local JSON for development and Supabase for production', () => {
+    assert.equal(resolveAppStateDriver({ NODE_ENV: 'development' }), 'local');
+    assert.equal(resolveAppStateDriver({ NODE_ENV: 'production' }), 'supabase');
+    assert.equal(resolveAppStateDriver({ APP_STATE_DRIVER: 'local' }), 'local');
+    assert.equal(resolveAppStateDriver({ APP_STATE_DRIVER: 'supabase' }), 'supabase');
+});
+
+test('rejects invalid or unsafe production storage configuration', () => {
+    assert.throws(() => resolveAppStateDriver({ APP_STATE_DRIVER: 'unknown' }), /APP_STATE_DRIVER/);
+    assert.throws(
+        () => resolveAppStateDriver({ NODE_ENV: 'production', APP_STATE_DRIVER: 'local' }),
+        /Production must use APP_STATE_DRIVER=supabase/
+    );
+});
 
 function createSupabaseMock(initialRows = []) {
     const rows = new Map(initialRows.map((row) => [row.key, row.value]));

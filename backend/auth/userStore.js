@@ -1,19 +1,21 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { appStateStore } = require('../appStateStore');
+const { appStateStore, APP_STATE_DRIVER } = require('../appStateStore');
 
 const defaultUserDataPath = path.join(__dirname, '..', 'userData.json');
 
 function createUserStore({
     store = appStateStore,
     filePath = defaultUserDataPath,
-    isProduction = () => process.env.NODE_ENV === 'production'
+    useSupabase = () => process.env.APP_STATE_DRIVER
+        ? APP_STATE_DRIVER === 'supabase'
+        : process.env.NODE_ENV === 'production'
 } = {}) {
     let localWriteQueue = Promise.resolve();
 
     function readUsers() {
-        if (isProduction()) return store.get('users');
+        if (useSupabase()) return store.get('users');
 
         const users = JSON.parse(fs.readFileSync(filePath, 'utf8'));
         if (!Array.isArray(users)) {
@@ -26,7 +28,7 @@ function createUserStore({
         if (!Array.isArray(users)) {
             throw new TypeError('Users must be an array');
         }
-        if (isProduction()) return store.set('users', users);
+        if (useSupabase()) return store.set('users', users);
 
         const serializedUsers = `${JSON.stringify(users, null, 2)}\n`;
         const temporaryPath = `${filePath}.${crypto.randomUUID()}.tmp`;
@@ -48,7 +50,7 @@ function createUserStore({
     }
 
     async function refreshUsers() {
-        if (isProduction()) await store.refresh('users');
+        if (useSupabase()) await store.refresh('users');
     }
 
     function findById(id) {

@@ -11,7 +11,15 @@ services:
         value: 22
       - key: NODE_ENV
         value: production
+      - key: APP_STATE_DRIVER
+        value: supabase
       - key: BACKEND_ORIGIN
         sync: false
       - key: FRONTEND_ORIGIN
         value: https://nickkklll.github.io
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: onboarding@resend.dev
+      - key: CONTACT_EMAIL
+        value: frostkolin@gmail.com

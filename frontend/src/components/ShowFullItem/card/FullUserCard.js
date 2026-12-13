@@ -103,7 +103,7 @@ export default function FullUserCard({
         </div>
         {!isFullItemSecondModalOpen&&(
           <>
-            <div className="review-block cabinet-block">
+            <div className="review-block surface-card">
             <div className="head-review-form__block">
                 <h3>Отзывы</h3>
                   <span className="review-stars__full">★{averageRating}/5</span>
@@ -142,6 +142,7 @@ export default function FullUserCard({
                   <div>
                     <textarea
                       id="review-text"
+                      className="form-control"
                       name="text"
                       maxLength="200"
                       rows="5"

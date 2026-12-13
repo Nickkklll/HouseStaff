@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation,useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation,useNavigate } from 'react-router-dom'
 import { useContext } from 'react';
 import { AppContext } from '../context';
 import { FaShoppingCart } from 'react-icons/fa'
@@ -29,18 +29,23 @@ export default function Bottomer({ orders = [], onDelete, onChangeCount,location
   return (
     <div className='bottomer'>
       <ul className="nav">
-              <li><IoMdInformationCircleOutline /> </li>
-              <li><MdOutlineContactSupport /></li>
-              <li><FaShoppingCart className={`shop-cart-button ${cartOpen&&'active'}`} onClick={()=>setIsFullCartModalOpen(!isFullCartModalOpen)} /></li>
+      <li><NavLink to='/aboutUs' aria-label="О нас" className={({isActive})=>isActive?"active":""}><IoMdInformationCircleOutline /></NavLink> </li>
+        <li><NavLink to='/contact' aria-label="Контакты" className={({isActive})=>isActive?"active":""}><MdOutlineContactSupport /></NavLink></li>
               
-                <li><FaHome className='home-button cabinet-head-button' onClick={() => navigate('/')}/></li>
-              <li>{user ?location.pathname.startsWith('/cabinet')?( <span className='exit-button cabinet-head-button' onClick={handleLogout}><IoExit /></span>):(
-                <>
-                  <Link to='/cabinet/overview' className='log-btn'><IoIosContact /></Link>
-                </>
-              ) : (
-                <Link to="/login" className='log-btn'>Войти в кабинет</Link>
-              )}</li>
+              <li><FaShoppingCart className={`shop-cart-button`} onClick={()=>setIsFullCartModalOpen(!isFullCartModalOpen)} /></li>
+            
+               
+              {locationArea !== 'cabinet' ? (
+                <li>{user ?location.pathname.startsWith('/cabinet')?( <span className='exit-button cabinet-head-button' onClick={handleLogout}><IoExit /></span>):(
+                  <>
+                    <Link to='/cabinet/overview' className='log-btn'><IoIosContact /></Link>
+                  </>
+                ) : (
+                  <Link to="/login" className='log-btn'>Войти в кабинет</Link>
+                )}</li>
+              ):(<>
+                 <li><FaHome className={`home-button cabinet-head-button  `} onClick={() => navigate('/')}/></li>
+              </>)}
              </ul>
              {isFullCartModalOpen&&<ShowFullCart orders={cartItems} deleteOrder={onDeleteOrder} changeCount={onChangeCount} createOrder={createOrder} closeFullCart={()=>{setIsFullCartModalOpen(!isFullCartModalOpen);document.body.style.overflow = 'auto';}} ></ShowFullCart>}
     </div>

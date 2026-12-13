@@ -19,11 +19,11 @@ export default function SellerOveriew() {
 
   return (
     <div className="sellerOverview-block">
-      <div className="cabinet-block">
+      <div className="surface-card">
         <h2>Продажи категорий за последние 6 мес.</h2>
         <DynamicHistogram data={productData} position="1" />
       </div>
-      <div className="cabinet-block">
+      <div className="surface-card">
         <h2>Топ товаров по выручке</h2>
         <DynamicHistogram data={productData} position="2" />
       </div>

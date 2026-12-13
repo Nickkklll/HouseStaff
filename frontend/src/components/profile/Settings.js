@@ -201,14 +201,13 @@ export default function Settings() {
     <div className="cabinet_settings">
       <h2>Настройки аккаунта</h2>
       <div className="settings_block">
-        <div className="cabinet-block personal-information">
+        <div className="surface-card personal-information">
           <h3>Личная информация</h3>
-          <form className="personal-information-form" onSubmit={handleSubmit}>
-            <div className="form-row"></div>
-            <div className="form-row">
+          <form className="form-layout form-layout--stacked" onSubmit={handleSubmit}>
+            <div className="form-field">
               <label htmlFor="name">Имя</label>
               <input
-                className={isPrivateEdit&&"isEditing"}
+                className={isPrivateEdit ? "form-input--editing" : ""}
               ref={privateInputRef}
                 type="text"
                 name="name"
@@ -218,10 +217,10 @@ export default function Settings() {
                 value={formData.name}
               />
             </div>
-            <div className="form-row">
+            <div className="form-field">
               <label htmlFor="lastName">Фамилия</label>
               <input
-                className={isPrivateEdit?"isEditing":" "}
+                className={isPrivateEdit ? "form-input--editing" : ""}
                 type="text"
                 name="lastName"
                 id="lastName"
@@ -230,10 +229,10 @@ export default function Settings() {
                 value={formData.lastName}
               />
             </div>
-            <div className="form-row">
+            <div className="form-field">
               <label htmlFor="birthDate">День рождения</label>
               <input
-                className={isPrivateEdit&&"isEditing"}
+                className={isPrivateEdit ? "form-input--editing" : ""}
                 type="date"
                 name="birthDate"
                 id="birthDate"
@@ -244,7 +243,7 @@ export default function Settings() {
             </div>
 
             {isPrivateEdit ? (
-              <div className=" private-set-buttons">
+              <div className="form-actions form-actions--spread">
                 <input className="action-button " type="submit" value={"Сохранить изменения"} />
                 <button type="button" className="action-button white-button"  onClick={()=>cancelChange(['name','lastName','birthDate'], setIsPrivateEdit)} >Отмена</button>
 
@@ -260,16 +259,16 @@ export default function Settings() {
             )}
           </form>
         </div>
-        <div className="cabinet-block contact-information">
+        <div className="surface-card contact-information">
           <h3>Электронная почта и Телефон</h3>
           <div className="contact-rows">
             <div className="contact-item">
-              <form onSubmit={handleSubmit}>
-              <div className="form-row">
+              <form className="form-layout form-layout--two-columns" onSubmit={handleSubmit}>
+              <div className="form-field">
                 <label htmlFor="e-mail">Текущий e-mail:</label>
                 <input
                 ref={emailInputRef}
-                 className={isEmailEdit&&"isEditing"}
+                 className={isEmailEdit ? "form-input--editing" : ""}
                   id="e-mail"
                   type="text"
                   name="email"
@@ -278,7 +277,7 @@ export default function Settings() {
                   value={formData.email}
                 />
               </div>
-              <div className="contact-set-buttons">
+              <div className="form-actions form-actions--right">
                 {isEmailEdit ? (
                   <>
                     <input  className='action-button' type="submit" value={"Подтвердить"}></input>
@@ -304,12 +303,12 @@ export default function Settings() {
               </form>
             </div>
             <div className="contact-item">
-              <form onSubmit={handleSubmit}>
-                <div className="form-row">
+              <form className="form-layout form-layout--two-columns" onSubmit={handleSubmit}>
+                <div className="form-field">
                 <label htmlFor="phone">Телефон:</label>
                 <input
                 ref={phoneInputRef}
-                className={isPhoneEdit&&"isEditing"}
+                className={isPhoneEdit ? "form-input--editing" : ""}
                 id="phone"
                   type="tel"
                   name="phone"
@@ -321,7 +320,7 @@ export default function Settings() {
                 />
                   
                 </div>
-                <div className="contact-set-buttons">
+                <div className="form-actions form-actions--right">
                 {isPhoneEdit ? (
                   <>
                     <input  className=" action-button " type="submit" value={"Подтвердить"}></input>
@@ -346,21 +345,21 @@ export default function Settings() {
             </div>
           </div>
         </div>
-        <div className="cabinet-block security-block">
+        <div className="surface-card security-block">
           <h3>Изменить пароль</h3>
        
-            <form onSubmit={changePassword}>
-              <div className="form-row">
+            <form className="form-layout form-layout--compact" onSubmit={changePassword}>
+              <div className="form-field">
               <label htmlFor="oldPass">Старый пароль</label>
               <input type="password" name="oldPassword" required />
 
               </div>
-              <div className="form-row">
+              <div className="form-field">
               <label htmlFor="newPass">Новый пароль</label>
               <input type="password" name="newPassword" required />
 
               </div>
-              <div className="security-buttons">
+              <div className="form-actions form-actions--spread">
               <input className="action-button white-button" type="submit" value={"Изменить"} />
               </div>
             </form>

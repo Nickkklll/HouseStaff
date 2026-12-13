@@ -46,13 +46,13 @@ export default function Header({ orders = [], onDelete, onChangeCount, createOrd
 
   return (
     <>
-      <div className='head'>
+      <div className={`head ${locationArea === 'cabinet' ? 'head--cabinet' : ''}`}>
       {locationArea==='cabinet'&&(<RiMenuFold2Line className='burger-icon' onClick={()=>setIsOpenBurger(true)}/>)}
        <span ><Link to='/' className={`logo ${locationArea==='cabinet'&&'cabinet-logo'}`}>House Staff</Link></span>
        <ul className="nav">
-        <li>Про нас </li>
-        <li>Контакты</li>
-        <li>{user ?location.pathname.startsWith('/cabinet')?( <span className='exit-button cabinet-head-button' onClick={handleLogout}><IoExit />Выйти</span>):(
+        <li><Link to='/aboutUs'>О нас</Link> </li>
+        <li><Link to='/contact'>Контакты</Link></li>
+        <li>{user ?location.pathname.startsWith('/cabinet')?( <span className='exit-button cabinet-head-button cabinet-header-logout' onClick={handleLogout}><IoExit />Выйти</span>):(
           <>
             <Link to='/cabinet/overview' className='log-btn'>Кабинет</Link>
           </>

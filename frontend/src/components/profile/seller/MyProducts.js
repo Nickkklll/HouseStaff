@@ -75,7 +75,7 @@ export default function MyProducts() {
   return (
     <div className="myProduct-block">
       <div>
-        <ul className="cabinet-block options-list" >
+        <ul className="surface-card options-list" >
           <li className="option">
               <input type="text"   autoComplete="off" onChange={(e)=>search(e.target.value)} name="titleSearch" placeholder="Поиск"/>
           </li>

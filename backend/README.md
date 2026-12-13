@@ -1,8 +1,8 @@
 # Backend marketplace
 
-Backend интернет-магазина на Node.js и Express. Локальная версия читает и сохраняет пользователей в `userData.json`; production использует массив `users` в JSONB-таблице Supabase `public.app_state`. Каталог, заказы и корзина приложения хранятся в Supabase.
+Backend интернет-магазина на Node.js и Express. Локальная версия хранит каталог, заказы, удалённые товары и пользователей в JSON-файлах backend. Production хранит эти данные как массивы в JSONB-таблице Supabase `public.app_state`.
 
-При первом подключении backend загружает начальный каталог из `catalog.json`, только если строка каталога в Supabase пуста. Пользовательские данные для production автоматически не импортируются. Не добавляйте `userData.json` в Git: он содержит персональные данные и хеши паролей.
+В локальном режиме `catalog.json`, `orders.json`, `trash/products.json` и `userData.json` являются источниками данных; если какого-либо файла состояния нет, он создаётся с пустым массивом (для каталога используется `catalog.json` как начальное содержимое, если он существует). В production начальный каталог из `catalog.json` загружается в Supabase, только если удалённая строка каталога пуста. Пользовательские данные для production автоматически не импортируются. Не добавляйте `userData.json` в Git: он содержит персональные данные и хеши паролей.
 
 ## Запуск
 
@@ -17,7 +17,7 @@ npm start
 
 После запуска сервер доступен по адресу `http://localhost:3000`. HTTP-события выводятся в эту же консоль в реальном времени: метод, путь, HTTP-статус и длительность запроса. Запросы с ошибками `4xx` выводятся как предупреждения, `5xx` — как ошибки.
 
-Перед запуском заполните `SUPABASE_URL` и `SUPABASE_SERVICE_ROLE_KEY` в созданном `.env`. На Render задайте эти же переменные в Environment. `SUPABASE_SERVICE_ROLE_KEY` используется только backend-сервером; не добавляйте его во frontend, Git или сообщения.
+В локальном `.env` задайте `APP_STATE_DRIVER=local` (это значение указано в `.env.example`); Supabase для локального режима не требуется. На Render задано `APP_STATE_DRIVER=supabase`; заполните там `SUPABASE_URL` и `SUPABASE_SERVICE_ROLE_KEY`. `SUPABASE_SERVICE_ROLE_KEY` используется только backend-сервером; не добавляйте его во frontend, Git или сообщения. Production-сервер не запустится с локальным драйвером.
 
 ### Разовая миграция локальных данных
 
@@ -83,6 +83,18 @@ npm start
 ```
 
 Если `JWT_SECRET` не задан, используется тестовое значение из `auth/jwt.js`. Для реального сайта его нужно заменить через переменную окружения.
+
+### Отправка сообщений с страницы контактов
+
+Backend отправляет форму через Resend на endpoint `POST /contact`. Локально задайте параметры в `backend/.env`:
+
+```dotenv
+RESEND_API_KEY=ваш_resend_api_key
+RESEND_FROM=onboarding@resend.dev
+CONTACT_EMAIL=frostkolin@gmail.com
+```
+
+Ключ `RESEND_API_KEY` храните только в переменных окружения backend и никогда не добавляйте в frontend или Git. На Render также задайте `RESEND_API_KEY`, `RESEND_FROM` и `CONTACT_EMAIL`.
 
 ## Структура файлов
 

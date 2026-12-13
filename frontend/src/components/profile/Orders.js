@@ -49,7 +49,7 @@ const loadOrders= useCallback(async()=>{
   return (
     <>
     <h2>История заказов</h2>
-        <div className='cabinet-block  orders-block'>
+        <div className='surface-card  orders-block'>
     <div className="order-rows order-history-rows">
             <div className="orders-desck">
               <table>

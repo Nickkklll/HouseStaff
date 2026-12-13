@@ -18,9 +18,17 @@
 
 .burger-icon {
     display: none;
+    width: 100%;
+    height: auto;
 
     @include media('md') {
         display: block;
+    }
+}
+
+.cabinet-header-logout {
+    @include media('md') {
+        display: none;
     }
 }
 
@@ -34,6 +42,7 @@
         background-color: #FFFFFF;
         z-index: 1001;
         height: 100vh;
+        overflow-y: auto;
         top: 0px;
         left: 0px;
         margin-top: 0vh;
@@ -59,6 +68,14 @@
         gap: 0px;
         list-style: none;
         width: 100%;
+
+        @include media('md') {
+            height: 100%;
+            min-height: 100vh;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0 0 calc(16px + env(safe-area-inset-bottom));
+        }
 
         & a {
             border-radius: 3px;
@@ -86,21 +103,37 @@
                 }
             }
         }
+
+        .burger-logout {
+            @include media('md') {
+                margin-top: auto;
+
+                button {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    width: 100%;
+                    padding: 10px 15px;
+                    border: 0;
+                    border-radius: 3px;
+                    background: none;
+                    cursor: pointer;
+                    text-align: left;
+                    @include mainMediumFont-16(#222);
+
+                    &:hover,
+                    &:focus-visible,
+                    &:active {
+                        background: #e6eaed;
+                    }
+                }
+            }
+        }
     }
 }
 
 .info-desck {
-    background: #e6eaed;
-    border-radius: 5px;
-    padding: 10px 15px;
-    width: 100%;
-    max-width: 803px;
-    min-width: 0;
-    box-sizing: border-box;
-
-    >h2 {
-        margin-bottom: 10px;
-    }
+    
 
     .cabinet__overviews {
         display: flex;
@@ -597,52 +630,6 @@
             }
         }
 
-        .personal-information-form {
-            align-items: center;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-
-            .form-row {
-                display: flex;
-                width: 100%;
-                flex-direction: column;
-
-                @include mainSemiBoldFont-16;
-
-                @include media('lg') {
-                    @include mainSemiBoldFont-14;
-                }
-
-                @include media('sm') {
-                    @include mainMediumFont-16;
-                }
-
-                input {
-                    padding: 5px 5px;
-                    border-radius: 5px;
-                    border: 1px solid #bdbdbd;
-                    transition: all 300ms ease;
-                    @include mainRegularFont-14;
-
-                    @include media('sm') {
-                        @include mainMediumFont-16;
-                    }
-
-                    &.isEditing {
-                        background: #E7EFFD;
-                    }
-                }
-            }
-
-            .private-set-buttons {
-                display: inline-flex;
-                width: 100%;
-                justify-content: space-around;
-                transition: all 1000ms ease;
-            }
-        }
-
         .contact-rows {
             display: flex;
             flex-direction: column;
@@ -656,96 +643,6 @@
                 border-bottom: 1px solid #E6EAED;
             }
 
-            form {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) 200px;
-                font-weight: 500;
-                font-size: 16px;
-                align-items: end;
-
-                @include media('xl') {
-                    grid-template-columns: 1fr;
-                    grid-template-rows: 1fr 1fr;
-                }
-
-                input:not([type='submit']) {
-                    border: none;
-                    background: none;
-                    @include mainLightFont-14;
-
-                    @include media('sm') {
-                        @include mainMediumFont-16;
-                    }
-                }
-
-                .contact-set-buttons {
-                    display: inline-flex;
-                    gap: 10px;
-                    box-sizing: border-box;
-                    justify-content: end;
-                }
-
-                .form-row {
-                    min-width: 0;
-                    display: inline-flex;
-                    gap: 5px;
-                    flex-direction: column;
-                    @include mainSemiBoldFont-16;
-
-                    input {
-                        box-sizing: border-box;
-                        width: 100%;
-                        padding: 5px;
-                        border-radius: 5px;
-                        transition: all 300ms ease;
-
-                        &.isEditing {
-                            background-color: #E7EFFD;
-                        }
-                    }
-                }
-            }
-        }
-
-        .security-block {
-            form {
-                display: flex;
-                flex-direction: column;
-                gap: 15px;
-                align-items: center;
-
-                .form-row {
-                    width: 100%;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 5px;
-
-                    input {
-                        padding: 5px;
-                        font-weight: 500;
-                        font-size: 14px;
-                        border-radius: 5px;
-                        border: none;
-                        background-color: #E7EFFD;
-                        box-shadow: 0px 0px 0px 1px #939393;
-                    }
-                }
-
-                .security-buttons {
-                    width: 100%;
-                    display: inline-flex;
-                    justify-content: space-around;
-
-                    >* {
-                        padding: 10px 20px;
-
-                        &:hover {
-                            color: #fff;
-                            background-color: rgb(216, 48, 48);
-                        }
-                    }
-                }
-            }
         }
     }
 }

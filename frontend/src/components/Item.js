@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext,useEffect } from "react";
 import { MdFavoriteBorder, MdFavorite } from "react-icons/md";
 import { AppContext } from "../context";
 import { useLocation } from "react-router-dom";
@@ -17,6 +17,10 @@ export function Item({item,isFav,setIsFullItemModalOpen,setSelectItem,setMode,de
     setSelectItem(item)
   }
  
+  useEffect(()=>{
+    setIsItFav(isFav);
+
+  },[isFav]);
   return (
     <article className="product-card"   onClick={() =>{
       if(!location.pathname.toLocaleLowerCase().endsWith('/myproduct')){

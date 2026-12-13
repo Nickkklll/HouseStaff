@@ -1,5 +1,6 @@
 const STATE_KEYS = ['catalog', 'orders', 'trash-products', 'users'];
 const CATALOG_SEED_KEY = 'catalog_seed_v1';
+const { LocalJsonAppStateStore } = require('./localAppStateStore');
 
 function createStoreError(message) {
     const error = new Error(message);
@@ -217,13 +218,30 @@ class SupabaseAppStateStore {
     }
 }
 
-const appStateStore = new SupabaseAppStateStore({
-    url: process.env.SUPABASE_URL,
-    serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY
-});
+function resolveAppStateDriver(env = process.env) {
+    const driver = env.APP_STATE_DRIVER || (env.NODE_ENV === 'production' ? 'supabase' : 'local');
+    if (!['local', 'supabase'].includes(driver)) {
+        throw new Error('APP_STATE_DRIVER must be either "local" or "supabase"');
+    }
+    if (env.NODE_ENV === 'production' && driver !== 'supabase') {
+        throw new Error('Production must use APP_STATE_DRIVER=supabase');
+    }
+    return driver;
+}
+
+const APP_STATE_DRIVER = resolveAppStateDriver();
+const appStateStore = APP_STATE_DRIVER === 'supabase'
+    ? new SupabaseAppStateStore({
+        url: process.env.SUPABASE_URL,
+        serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY
+    })
+    : new LocalJsonAppStateStore();
 
 module.exports = {
     STATE_KEYS,
+    APP_STATE_DRIVER,
+    resolveAppStateDriver,
     SupabaseAppStateStore,
+    LocalJsonAppStateStore,
     appStateStore
 };

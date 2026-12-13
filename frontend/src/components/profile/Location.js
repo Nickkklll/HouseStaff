@@ -101,7 +101,7 @@ useEffect(()=>{
           ) : addressList&&addressList.map(el=>(
             <AddressBlock  key={el.id} address={el} addressIndex={addressList.indexOf(el)+ 1} deleteAddress={() => deleteAddress(el.id)}/>
       ))}
-        {isOpenCreateWindow ?( <div className=" create-address-block cabinet-block">
+        {isOpenCreateWindow ?( <div className=" create-address-block surface-card">
           <form onSubmit={handleSubmit}>
             <div className="form-row">
               <span>Страна : </span>

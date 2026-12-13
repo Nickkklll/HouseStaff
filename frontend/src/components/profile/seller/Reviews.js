@@ -67,7 +67,7 @@ loadReviews()
           <LoadingPlaceholder variant="panels" count={4} />
         ) : (
           <>
-        <div className="cabinet-block all-rating">
+        <div className="surface-card all-rating">
           <h3>Общий рейтинг</h3>
           <div className="all-rating-block">
             <span className='star'><FaStar/></span>
@@ -97,7 +97,7 @@ loadReviews()
               </ul>
           </div>
         </div>
-        <div className="cabinet-block all-reviews-block">
+        <div className="surface-card all-reviews-block">
               
               <div className="block-head">
                 <h2>Все отзывы:</h2>
@@ -113,7 +113,7 @@ loadReviews()
                 }
               </ul>
         </div>
-        <div className="cabinet-block last-review-block">
+        <div className="surface-card last-review-block">
           <h2>Последние отзывы:</h2>
           <ul>
             {reviewStats.latestReviews.map((el)=>(
@@ -123,7 +123,7 @@ loadReviews()
             ))}
           </ul>
         </div>
-        <div className="cabinet-block low-rating-block">
+        <div className="surface-card low-rating-block">
           <h2>Отзывы с плохими оценками:</h2>
             <ul>
               {reviewStats.lowRatingReviews.map((el)=>(

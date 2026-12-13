@@ -13,6 +13,9 @@
     @include media('sm'){
         grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
     }
+     @include media('sm'){
+        grid-template-columns: repeat(auto-fill,minmax(100px,1fr));
+    }
 }
 
 main.product-grid {
@@ -122,7 +125,19 @@ main.product-grid {
     font-weight: 600;
     transition: transform 0.5s ease;
 
+    @include media("sm"){
+        &:hover{
+            transform: scale(1),translateY(0px);
+        }
+    }
+    @include media("xsm"){
+        height: 30px;
+        width: 30px;
+            display: flex;
+    align-items: center;
+    justify-content: center;
 
+    }
     &:hover {
         transform: scale(1.5) translateY(-5px);
     }
