@@ -20,7 +20,7 @@ export default function Bottomer({ orders = [], onDelete, onChangeCount,location
       const [isFullCartModalOpen, setIsFullCartModalOpen] = useState(false);
     const navigate = useNavigate();
     const{user, logout,cartItems,onDeleteOrder,createOrder}=useContext(AppContext)
-      const [cartOpen, ] = useState(false);
+   
     const location= useLocation();
      async function handleLogout() {
     await logout();
